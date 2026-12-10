@@ -1,0 +1,18 @@
+<div style="border: 1px solid #ccc; padding: 12px; margin-bottom: 12px; border-radius: 6px;">
+  <h3>Losowanie (zakres 1 – {{ max }})</h3>
+  <button (click)="generate()">Losuj liczbę</button>
+
+  @if (currentNumber !== null) {
+    <p>Wylosowana liczba: <strong>{{ currentNumber }}</strong></p>
+
+    @if (isLowerOrEqualHalf()) {
+      <p style="color: green; font-weight: bold;">
+        Liczba jest mniejsza lub równa połowie maksimum ({{ 0.5 * max }})
+      </p>
+    } @else {
+      <p style="color: red; font-weight: bold;">
+        Liczba jest większa od połowy maksimum ({{ 0.5 * max }})
+      </p>
+    }
+  }
+</div>

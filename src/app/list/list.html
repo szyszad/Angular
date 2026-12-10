@@ -1,0 +1,14 @@
+<div style="border: 1px solid #ccc; padding: 12px; margin-top: 16px; border-radius: 6px;">
+  <h3>Lista elementów</h3>
+  <input type="text" [(ngModel)]="newItem" placeholder="Wpisz tekst..." (keyup.enter)="addItem()" />
+  <button (click)="addItem()">Dodaj</button>
+
+  <ul>
+    @for (item of items; track $index) {
+      <li>
+        {{ item }}
+        <a href="#" (click)="removeItem($index); $event.preventDefault()" style="color: red; margin-left: 8px;">usuń</a>
+      </li>
+    }
+  </ul>
+</div>
