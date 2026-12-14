@@ -1,15 +1,21 @@
 @if (location) {
-  <div style="border: 1px solid #ccc; padding: 16px; border-radius: 6px;">
-    <h2>Dane meteorologiczne: {{ location.city }} ({{ location.country }})</h2>
-    <p><strong>Data pomiaru:</strong> {{ location.date }}</p>
-    <p><strong>Temperatura:</strong> {{ location.temperature }} °C</p>
-    <p><strong>Wilgotność:</strong> {{ location.humidity }} %</p>
-    <p><strong>Warunki:</strong> {{ location.condition }}</p>
-  </div>
+  <mat-card appearance="outlined" style="padding: 16px; border: 2px solid #1976d2;">
+    <mat-card-header>
+      <mat-card-title>{{ location.city }} – Raport pogodowy</mat-card-title>
+      <mat-card-subtitle>Kraj: {{ location.country }} | Data: {{ location.date }}</mat-card-subtitle>
+    </mat-card-header>
+    <mat-divider style="margin: 12px 0;"></mat-divider>
+    <mat-card-content>
+      <mat-chip-set>
+        <mat-chip highlighted color="primary">Temp: {{ location.temperature }} °C</mat-chip>
+        <mat-chip>Wilgotność: {{ location.humidity }} %</mat-chip>
+        <mat-chip>{{ location.condition }}</mat-chip>
+      </mat-chip-set>
+    </mat-card-content>
+    <mat-card-actions align="end">
+      <a mat-stroked-button color="primary" routerLink="/">Powrót do listy</a>
+    </mat-card-actions>
+  </mat-card>
 } @else {
   <p style="color: red;">Nie znaleziono danych pogodowych dla lokalizacji o ID: {{ requestedId }}</p>
 }
-
-<p style="margin-top: 16px;">
-  <a routerLink="/">← Powrót do listy lokalizacji</a>
-</p>

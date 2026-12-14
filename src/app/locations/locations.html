@@ -1,9 +1,14 @@
-<h2>Lista lokalizacji</h2>
-<ul>
-  @for (loc of locations; track loc.id) {
-    <li style="margin-bottom: 8px;">
-      <strong>{{ loc.city }}</strong> ({{ loc.country }}) —
-      <a [routerLink]="['/details', loc.id]">Zobacz szczegóły pogody</a>
-    </li>
-  }
-</ul>
+<h2>Lista lokalizacji (Wersja 2)</h2>
+@for (loc of locations; track loc.id) {
+  <mat-card appearance="outlined" style="margin-bottom: 12px; padding: 12px;">
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+      <div>
+        <strong>{{ loc.city }}</strong>
+        <mat-chip style="margin-left: 8px;">{{ loc.country }}</mat-chip>
+      </div>
+      <a mat-stroked-button color="accent" [routerLink]="['/details', loc.id]">
+        Sprawdź pogodę
+      </a>
+    </div>
+  </mat-card>
+}
