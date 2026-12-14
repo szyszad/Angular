@@ -1,0 +1,15 @@
+@if (location) {
+  <div style="border: 1px solid #ccc; padding: 16px; border-radius: 6px;">
+    <h2>Dane meteorologiczne: {{ location.city }} ({{ location.country }})</h2>
+    <p><strong>Data pomiaru:</strong> {{ location.date }}</p>
+    <p><strong>Temperatura:</strong> {{ location.temperature }} °C</p>
+    <p><strong>Wilgotność:</strong> {{ location.humidity }} %</p>
+    <p><strong>Warunki:</strong> {{ location.condition }}</p>
+  </div>
+} @else {
+  <p style="color: red;">Nie znaleziono danych pogodowych dla lokalizacji o ID: {{ requestedId }}</p>
+}
+
+<p style="margin-top: 16px;">
+  <a routerLink="/">← Powrót do listy lokalizacji</a>
+</p>

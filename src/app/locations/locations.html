@@ -1,0 +1,9 @@
+<h2>Lista lokalizacji</h2>
+<ul>
+  @for (loc of locations; track loc.id) {
+    <li style="margin-bottom: 8px;">
+      <strong>{{ loc.city }}</strong> ({{ loc.country }}) —
+      <a [routerLink]="['/details', loc.id]">Zobacz szczegóły pogody</a>
+    </li>
+  }
+</ul>
