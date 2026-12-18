@@ -2,20 +2,25 @@
   <mat-card appearance="outlined" style="padding: 16px; border: 2px solid #1976d2;">
     <mat-card-header>
       <mat-card-title>{{ location.city }} – Raport pogodowy</mat-card-title>
-      <mat-card-subtitle>Kraj: {{ location.country }} | Data: {{ location.date }}</mat-card-subtitle>
+      <mat-card-subtitle>Kraj: {{ location.country }} | ID: {{ location.id }}</mat-card-subtitle>
     </mat-card-header>
     <mat-divider style="margin: 12px 0;"></mat-divider>
     <mat-card-content>
-      <mat-chip-set>
-        <mat-chip highlighted color="primary">Temp: {{ location.temperature }} °C</mat-chip>
-        <mat-chip>Wilgotność: {{ location.humidity }} %</mat-chip>
-        <mat-chip>{{ location.condition }}</mat-chip>
-      </mat-chip-set>
+      @if (measurements.length > 0) {
+        @for (m of measurements; track m.id) {
+          <mat-chip-set style="margin-bottom: 8px;">
+            <mat-chip>Data: {{ m.date }}</mat-chip>
+            <mat-chip highlighted color="primary">Temp: {{ m.celsius }} °C</mat-chip>
+          </mat-chip-set>
+        }
+      } @else {
+        <p>Brak zapisanych pomiarów dla tej lokalizacji.</p>
+      }
     </mat-card-content>
     <mat-card-actions align="end">
       <a mat-stroked-button color="primary" routerLink="/">Powrót do listy</a>
     </mat-card-actions>
   </mat-card>
 } @else {
-  <p style="color: red;">Nie znaleziono danych pogodowych dla lokalizacji o ID: {{ requestedId }}</p>
+  <p style="color: red;">{{ errorMessage || ('Nie znaleziono lokalizacji o ID: ' + requestedId) }}</p>
 }

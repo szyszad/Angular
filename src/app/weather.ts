@@ -1,30 +1,44 @@
 import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
 
-export interface WeatherLocation {
+export interface LocationDto {
   id: number;
   city: string;
   country: string;
-  temperature: number;
-  humidity: number;
-  condition: string;
+}
+
+export interface MeasurementDto {
+  id: number;
   date: string;
+  celsius: number;
+}
+
+export interface LocationsResponse {
+  _embedded: { locations: LocationDto[] };
+}
+
+export interface MeasurementsResponse {
+  _embedded: { measurements: MeasurementDto[] };
 }
 
 @Injectable({
   providedIn: 'root',
 })
 export class Weather {
-  private locations: WeatherLocation[] = [
-    { id: 1, city: 'Szczecin', country: 'PL', temperature: 8.5, humidity: 78, condition: 'Pochmurno', date: '2026-12-14' },
-    { id: 2, city: 'Warszawa', country: 'PL', temperature: 6.0, humidity: 72, condition: 'Słonecznie', date: '2026-12-14' },
-    { id: 3, city: 'Berlin', country: 'DE', temperature: 9.2, humidity: 65, condition: 'Lekki deszcz', date: '2026-12-14' }
-  ];
+  private apiUrl = 'http://localhost:8080/api';
 
-  getLocations(): WeatherLocation[] {
-    return this.locations;
+  constructor(private http: HttpClient) {}
+
+  getLocations(): Observable<LocationsResponse> {
+    return this.http.get<LocationsResponse>(`${this.apiUrl}/locations`);
   }
 
-  getLocationById(id: number): WeatherLocation | undefined {
-    return this.locations.find(loc => loc.id === id);
+  getLocationById(id: number): Observable<LocationDto> {
+    return this.http.get<LocationDto>(`${this.apiUrl}/locations/${id}`);
+  }
+
+  getMeasurementsByLocation(id: number): Observable<MeasurementsResponse> {
+    return this.http.get<MeasurementsResponse>(`${this.apiUrl}/locations/${id}/measurements`);
   }
 }
